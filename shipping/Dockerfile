@@ -1,4 +1,3 @@
-cat > shipping/Dockerfile <<'EOF'
 FROM maven:3.9.9-eclipse-temurin-8 AS build
 
 WORKDIR /app
@@ -20,4 +19,3 @@ ENV DB_HOST=mysql
 COPY --from=build /app/target/shipping-1.0.jar shipping.jar
 
 CMD ["java", "-jar", "shipping.jar"]
-EOF]
