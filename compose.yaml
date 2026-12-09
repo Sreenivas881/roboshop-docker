@@ -1,12 +1,13 @@
 services:
   mongodb:
-    image: mongo:1.0.0 # docker build -t mongodb:1.0.0 .
+    image: Sreenivas881/mongo:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # Dockerfile exists in this folder ./mongodb
     container_name: mongodb # --name mongodb
     volumes:
     - mongodb-data:/data/db
   cataloguue:
     build: ./catalogue
+    image:Sreenivas881/catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
@@ -16,7 +17,7 @@ services:
     volumes:
     - redis-data:/data
   user:
-    image: user:1.0.0
+    image: Sreenivas881/user:1.0.0
     build: ./user
     container_name: user
     depends_on:
@@ -24,7 +25,7 @@ services:
     - mongodb
   cart:
     build: ./cart
-    image: cart:1.0.0
+    image: Sreenivas881/cart:1.0.0
     container_name: cart
     environment:
       REDIS_HOST: "redis" 
@@ -32,7 +33,7 @@ services:
       CATALOGUE_PORT: "8080" 
   mysql:
     build: ./mysql
-    image: mysql:1.0.0
+    image: Sreenivas881/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
@@ -41,7 +42,7 @@ services:
     - mysql-data:/var/lib/mysql
   shipping:
     build: ./shipping
-    image: shipping:1.0.0
+    image: Sreenivas881/shipping:1.0.0
     container_name: shipping
     environment:
       CART_ENDPOINT: "cart:8080"
@@ -51,7 +52,7 @@ services:
     depends_on:
       - mysql
   rabbitmq:
-   image: rabbitmq: 3.12
+   image: Sreenivas881/rabbitmq: 3.12
    container_name: rabbitmq
    environment:
      RABBITMQ_DEFAULT_USER: roboshop
@@ -59,7 +60,7 @@ services:
    volumes:
    - rabbitmq-data:/var/lib/rabbitmq
   payment
-    image: payment:1.0.0
+    image: Sreenivas881/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -75,7 +76,7 @@ services:
     depends_on:
     - rabbitmq
   frontend:
-    image: frontend:1.0.0
+    image: Sreenivas881/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
