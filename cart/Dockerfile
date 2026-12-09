@@ -1,11 +1,15 @@
-FROM node:24.23.0
-# creates /app directory and move inside /app directory
-EXPOSE 8080
-WORKDIR /app
-COPY package.json ./
-COPY *.js ./
+FROM node:24
+
+WORKDIR /opt/server
+
+COPY package.json .
+
 RUN npm install
+
+COPY server.js .
+
 ENV REDIS_HOST="redis" \
     CATALOGUE_HOST="catalogue" \
-    CATALOGUE_PORT="8080" \
+    CATALOGUE_PORT="8080"
+
 CMD ["node", "server.js"]

@@ -1,7 +1,14 @@
-FROM python:3.14
-WORKDIR /app
+FROM python:3.9
+
 EXPOSE 8080
-COPY *.py .
-COPY requirements.txt .
-RUN pip install -r requirement.txt
-CMD ["gunicorn", "--config", "gunicorn.conf.py", "--no-control-socket", "payment:app"]
+
+USER root
+WORKDIR /app
+
+COPY requirements.txt /app/
+RUN pip install -r requirements.txt
+
+COPY *.py /app/
+COPY payment.ini /app/
+
+CMD ["uwsgi", "--ini", "payment.ini"]
