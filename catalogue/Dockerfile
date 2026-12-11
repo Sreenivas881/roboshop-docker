@@ -1,8 +1,7 @@
 FROM node:24.23.0-alpine3.24 AS builder
 # creates /app directory and move inside /app directory
 WORKDIR /app
-COPY package.json ./
-COPY *.js ./
+COPY package.json ./ *.js ./
 # creates node_modules
 RUN npm install
 
